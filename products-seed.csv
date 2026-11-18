@@ -1,0 +1,17 @@
+id,name,category,price,image,description,is_active
+"1","iPhone 15","Smartphones","125000","https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600","Apple iPhone 15 with a powerful camera and A16 Bionic chip.",true
+"2","Samsung Galaxy S24","Smartphones","115000","https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600","Samsung flagship smartphone with a stunning AMOLED display.",true
+"3","Google Pixel 8","Smartphones","85000","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600","Google smartphone with excellent photography and AI features.",true
+"4","MacBook Air M3","Laptops","165000","https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600","Lightweight Apple laptop powered by the M3 chip.",true
+"5","Dell XPS 13","Laptops","145000","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600","Premium compact laptop for productivity and everyday work.",true
+"6","ASUS ROG Zephyrus","Laptops","210000","https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600","High-performance gaming laptop for demanding games and apps.",true
+"7","Sony WH-1000XM5","Headphones","42000","https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600","Wireless headphones with premium noise cancellation.",true
+"8","Apple AirPods Pro 2","Headphones","38000","https://images.unsplash.com/photo-1606841837239-c5a1a4a07af7?w=600","Wireless earbuds with active noise cancellation.",true
+"9","JBL Tune 760NC","Headphones","12500","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600","Comfortable wireless headphones with deep bass.",true
+"10","Apple Watch Series 9","Smartwatches","55000","https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=600","Smartwatch with fitness tracking and health features.",true
+"11","Samsung Galaxy Watch 6","Smartwatches","35000","https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600","Smartwatch with fitness tracking and a vibrant display.",true
+"12","Logitech MX Master 3S","Accessories","16000","https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600","Ergonomic wireless mouse for work and productivity.",true
+"13","Mechanical RGB Keyboard","Accessories","8500","https://images.unsplash.com/photo-1595225476474-87563907a212?w=600","Mechanical keyboard with customizable RGB lighting.",true
+"14","Anker Power Bank","Accessories","6500","https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600","Portable power bank for charging devices on the go.",true
+"15","PlayStation 5","Gaming","85000","https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600","Next-generation gaming console with immersive gameplay.",true
+"16","Xbox Wireless Controller","Gaming","12000","https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=600","Wireless gaming controller with comfortable ergonomics.",true

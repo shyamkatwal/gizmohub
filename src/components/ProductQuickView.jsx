@@ -2,7 +2,8 @@ import { X, ShoppingCart, Star, Eye } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 
-const money = (amount) => `रू ${amount.toLocaleString("en-IN")}`;
+const money = (amount) =>
+  `रू ${Number(amount ?? 0).toLocaleString("en-IN")}`;
 
 export default function ProductQuickView({ product, onClose }) {
   const { addToCart } = useCart();
@@ -63,9 +64,11 @@ export default function ProductQuickView({ product, onClose }) {
                 {money(product.price)}
               </span>
 
-              <span className="text-sm text-slate-400 line-through">
-                {money(product.oldPrice)}
-              </span>
+              {product.oldPrice != null && (
+                <span className="text-sm text-slate-400 line-through">
+                  {money(product.oldPrice)}
+                </span>
+              )}
             </div>
 
             <p className="mt-5 leading-7 text-slate-600">
@@ -74,9 +77,9 @@ export default function ProductQuickView({ product, onClose }) {
 
             <div className="mt-auto flex items-center gap-3 pt-8">
               <Link
-              to={`/products/${product.id}`}
-              onClick={onClose}
-              className="flex flex-1 items-center justify-center gap-2 rounded-x1 border border-violet-600 px-3 py-4 text-center text-sm font-bold text-violet-700 transition hover:bg-violet-50"
+                to={`/products/${product.id}`}
+                onClick={onClose}
+                className="flex flex-1 items-center justify-center gap-2 rounded-x1 border border-violet-600 px-3 py-4 text-center text-sm font-bold text-violet-700 transition hover:bg-violet-50"
               >
                 <Eye size={18} />
                 View Full Details
@@ -89,7 +92,6 @@ export default function ProductQuickView({ product, onClose }) {
                 <ShoppingCart size={18} />
                 Add to Cart
               </button>
-
             </div>
           </div>
         </div>

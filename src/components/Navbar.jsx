@@ -151,6 +151,7 @@ export default function Navbar() {
         {/* Right side actions */}
         <div className="flex items-center gap-2">
           <Link
+            alt="Search Products"
             to="/products"
             aria-label="Search products"
             className="hidden rounded-full p-3 text-slate-600 hover:bg-violet-50 sm:block"
