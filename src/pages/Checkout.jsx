@@ -81,9 +81,45 @@ export default function Checkout() {
     }
 
     // eSewa payment initiation
+
     try {
       setLoading(true);
 
+      // Khalti payment initiation
+      if (form.payment === "khalti") {
+        const { data, error } = await supabase.functions.invoke(
+          "khalti-initiate",
+          {
+            body: {
+              items: items.map((item) => ({
+                product_id: String(item.id),
+                quantity: item.quantity,
+              })),
+
+              delivery: {
+                full_name: form.name.trim(),
+                email: form.email.trim(),
+                phone: form.phone.trim(),
+                address: form.address.trim(),
+                city: form.city.trim(),
+                district: form.district.trim(),
+              },
+            },
+          },
+        );
+
+        if (error) throw error;
+
+        if (!data?.success || !data?.paymentUrl || !data?.pidx) {
+          throw new Error(data?.error || "Unable to start Khalti payment.");
+        }
+
+        // Redirect to Khalti's payment page.
+        window.location.assign(data.paymentUrl);
+        return;
+      }
+
+      // Existing eSewa payment initiation
       const { data, error } = await supabase.functions.invoke(
         "esewa-initiate",
         {
@@ -105,15 +141,13 @@ export default function Checkout() {
         },
       );
 
-      if (error) {
-        throw error;
-      }
+      if (error) throw error;
 
       if (!data?.success || !data?.paymentUrl || !data?.paymentFields) {
         throw new Error(data?.error || "Unable to start eSewa payment.");
       }
 
-      // Create a POST form for eSewa
+      // Create a POST form for eSewa.
       const paymentForm = document.createElement("form");
 
       paymentForm.method = "POST";
@@ -131,7 +165,6 @@ export default function Checkout() {
 
       document.body.appendChild(paymentForm);
 
-      // Redirect customer to eSewa sandbox
       paymentForm.submit();
     } catch (error) {
       console.error("Checkout error:", error);
@@ -236,6 +269,7 @@ export default function Checkout() {
           </h2>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {/* eSewa */}
             <label className="flex cursor-pointer items-center gap-3 rounded-2xl border p-4">
               <input
                 type="radio"
@@ -245,10 +279,23 @@ export default function Checkout() {
                 onChange={update}
                 disabled={loading}
               />
-
               <span className="text-sm font-bold">eSewa Sandbox</span>
             </label>
 
+            {/* Khalti */}
+            <label className="flex cursor-pointer items-center gap-3 rounded-2xl border p-4">
+              <input
+                type="radio"
+                name="payment"
+                value="khalti"
+                checked={form.payment === "khalti"}
+                onChange={update}
+                disabled={loading}
+              />
+              <span className="text-sm font-bold">Khalti sandbox</span>
+            </label>
+
+            {/* Cash on Delivery */}
             <label className="flex cursor-pointer items-center gap-3 rounded-2xl border p-4">
               <input
                 type="radio"
@@ -258,7 +305,6 @@ export default function Checkout() {
                 onChange={update}
                 disabled={loading}
               />
-
               <span className="text-sm font-bold">Cash on delivery (demo)</span>
             </label>
           </div>
@@ -269,6 +315,19 @@ export default function Checkout() {
               payment.
             </p>
           )}
+
+          {form.payment === "khalti" && (
+            <p className="mt-4 rounded-xl bg-purple-50 p-3 text-sm text-purple-700">
+              You'll be redirected to Khalti Sandbox to complete your test
+              payment.
+            </p>
+          )}
+
+          <p className="mt-3 text-center text-xs text-slate-400">
+            {form.payment === "cod"
+              ? "Cash on Delivery is currently a frontend demo."
+              : "Sandbox testing only. No real money is charged."}
+          </p>
 
           {submitError && (
             <p className="mt-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-600">
@@ -332,7 +391,9 @@ export default function Checkout() {
                 <LockKeyhole size={17} />
                 {form.payment === "esewa"
                   ? "Pay with eSewa"
-                  : "Place demo order"}
+                  : form.payment === "khalti"
+                    ? "Test Khalti Payment"
+                    : "Place demo order"}
               </>
             )}
           </button>

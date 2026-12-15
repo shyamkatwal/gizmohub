@@ -14,6 +14,7 @@ import Login from "./pages/Login";
 import Account from "./pages/Account";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import PaymentFailed from "./pages/PaymentFailed";
+import KhaltiReturn from "./pages/KhaltiReturn";
 import { Routes, Route } from "react-router-dom";
 
 export default function App() {
@@ -62,6 +63,7 @@ export default function App() {
         <Route path="/account" element={<Account />} />
         <Route path="/payment-success" element={<PaymentSuccess />} />
         <Route path="/payment-failed" element={<PaymentFailed />} />
+        <Route path="/khalti-return" element={<KhaltiReturn />} />
 
       </Routes>
 
