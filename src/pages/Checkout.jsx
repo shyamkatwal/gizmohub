@@ -279,7 +279,7 @@ export default function Checkout() {
                 onChange={update}
                 disabled={loading}
               />
-              <span className="text-sm font-bold">eSewa Sandbox</span>
+              <img src="/images/esewa-seeklogo.svg" alt="eSewa" className="h-8 w-auto object-contain" />
             </label>
 
             {/* Khalti */}
@@ -292,7 +292,7 @@ export default function Checkout() {
                 onChange={update}
                 disabled={loading}
               />
-              <span className="text-sm font-bold">Khalti sandbox</span>
+              <img src="images/khalti-seeklogo.svg" alt="Khalti" className="h-8 w-auto object-contain" />
             </label>
 
             {/* Cash on Delivery */}
